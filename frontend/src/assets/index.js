@@ -1,29 +1,43 @@
-import logo from './icons/logo.svg'
+import close from './icons/close.svg'
+import facebook from './icons/facebook.svg'
+import hamburger_icon from './icons/hamburger.svg'
+import heart_icon from './icons/heart.svg'
 import home from './icons/home.svg'
+import insta from './icons/insta.svg'
+import install_icon from './icons/install_icon.svg'
+import spotify_logo from './icons/logo.svg'
+import music_icon from './icons/music.svg'
+import mute_icon from './icons/mute.svg'
+import nextsong from './icons/nextsong.svg'
+import pause from './icons/pause.svg'
+import play from './icons/play.svg'
+import playlist from './icons/playlist.svg'
+import plus_icon from './icons/plus.svg'
+import prevsong from './icons/prevsong.svg'
 import search from './icons/search_icon.svg'
 import shop from './icons/shop.svg'
-import insta from './icons/insta.svg'
 import twitter from './icons/twitter.svg'
-import facebook from './icons/facebook.svg'
-import prevsong from './icons/prevsong.svg'
-import nextsong from './icons/nextsong.svg'
-import play from './icons/play.svg'
-import pause from './icons/pause.svg'
 import volume from './icons/volume.svg'
-import close from './icons/close.svg'
 
 export {
-    logo,
+    close,
+    facebook,
+    hamburger_icon,
+    heart_icon,
     home,
+    insta,
+    install_icon,
+    spotify_logo,
+    music_icon,
+    mute_icon,
+    nextsong,
+    pause,
+    play,
+    playlist,
+    plus_icon,
+    prevsong,
     search,
     shop,
-    insta,
     twitter,
-    facebook,
-    prevsong,
-    nextsong,
-    play,
-    pause,
-    volume,
-    close
+    volume
 }
