@@ -29,7 +29,7 @@ function sectionButtons(plus_icon, heart_icon) {
     ]
 
     const buttons = elements.map(element =>
-    <div className='m-1 px-4 py-1 rounded-md flex gap-4 items-center hover:text-white hover:bg-zinc-800' id={element.id}>
+    <div className='mx-4 my-1 p-2 rounded-[3px] flex gap-4 items-center hover:text-white hover:bg-zinc-800' id={element.id}>
         <div className={element.classes}>
             <img src={element.image} alt={element.alt_txt} />
         </div>
@@ -49,18 +49,19 @@ export default function SideBar() {
 
             { nav_items(nav_elements) }
 
+            {/* separator */}
+            <div className='px-2 m-3'>
+                <Separator className={'border-zinc-800 border-b-2 '} />
+            </div>
+
             <div className='text-zinc-400 font-bold'>
                 <h1 className='m-1 px-4 pt-3 text-[12px]'>PLAYLISTS</h1>
                 {/* Buttons */}
                 { sectionButtons(plus_icon, heart_icon) }
             </div>
 
-            {/* separator */}
-            <Separator className={'border-zinc-800 border-b-2 mx-5'} />
 
-            <div className='w-57.5 h-57.5 bg-amber-50 mt-10'>
-
-            </div>
+            
         </aside>
 
     )
