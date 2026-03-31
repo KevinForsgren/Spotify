@@ -42,7 +42,7 @@ function sectionButtons(plus_icon, heart_icon) {
 
 export default function SideBar() {
     return (
-        <aside className='bg-black gap-3 py-2 h-full'>
+        <aside className='bg-black gap-3 py-2 h-full '>
             <div className='flex m-1 py-2 px-4 gap-3'>
                 <img src={spotify_logo} alt="" className='w-32 h-10' />
             </div>

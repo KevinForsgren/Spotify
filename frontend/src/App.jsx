@@ -1,29 +1,27 @@
 import { Button } from "@/components/ui/button"
-import SideBar from "@/components/pages/Sidebar.jsx"
-import SeekBar from "@/components/pages/SeekBar.jsx"
-import Hero from "@/components/pages/Hero.jsx"
+import { Hero, SeekBar, SideBar}  from "@/components/pages"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup, } from "@/components/ui/resizable"
 
 function App() {
   
   return (
-    <>
-      <ResizablePanelGroup
-      orientation="horizontal"
-      className="w-full h-full">
-        <ResizablePanel defaultSize="15%">
+    // change to <> if not full height
+    <div className="h-full">
+      <ResizablePanelGroup orientation="horizontal" className="w-full h-full">
+        <ResizablePanel defaultSize={"15"} minSize={"10"}>
+          {/* Sidebar of the ui */}
           <SideBar />
         </ResizablePanel>
-        <ResizableHandle className={'hover:bg-neutral-500'} />
-        <ResizablePanel defaultSize="85%">
+        <ResizableHandle className={'hover:w-0.5 hover:bg-neutral-500'} />
+        <ResizablePanel defaultSize="85%" minSize={"75"}>
+          {/* Main content */}
           <Hero />
-          <Button className={'cursor-grabbing'}>Button</Button>
         </ResizablePanel>
       </ResizablePanelGroup>
-
       
+      {/* SeekBar at the Bottom*/}
       <SeekBar />
-    </>
+    </div>
   )
 }
 
