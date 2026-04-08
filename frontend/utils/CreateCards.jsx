@@ -1,0 +1,26 @@
+import { pause } from "@/assets/export"
+
+export default function CreateCard(songs) {
+    
+    const section = songs.map( (song, index) => {
+        return (
+            <div key={index} className="group w-47.5 h-67.5 mx-4 flex flex-col justify-center items-center gap-5 hover:bg-zinc-800 rounded-[5px] hover:cursor-pointer ">
+                <div className="w-39.5 h-39.5 bg-white relative">
+
+                    <div className="hidden w-10 h-10 bg-lime-500 rounded-3xl group-hover:flex items-center justify-center absolute bottom-2 right-1 hover:scale-105 hover:brightness-110 group-hover:animate-fade-up group-hover:animate-ease-in-out ">
+                        <img src={pause} alt="pause" className="w-3.5" />
+                    </div>
+                </div>
+                <div className="w-39.5 gap-2">
+                    <div className="text-[16px] hover:underline">{song.heading}</div>
+                    <div className="text-zinc-400 text-[14px]">{song.content}</div>
+                </div>
+                
+            </div>          
+        )
+    })
+
+    return (
+        <div className="overflow-x-auto flex hover:cursor-pointer">{ section }</div>
+    )
+}

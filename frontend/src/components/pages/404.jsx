@@ -1,4 +1,4 @@
-import {spotify_logo} from '@/assets/'
+import {spotify_logo} from '@/assets/export'
 import { Button } from '@/components/ui/button'
 
 export default function Page_404() {

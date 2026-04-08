@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { Hero, SeekBar, SideBar}  from "@/components/pages"
+import { Hero, SeekBar, SideBar}  from "@/components/pages/export"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup, } from "@/components/ui/resizable"
 
 function App() {
@@ -14,8 +14,10 @@ function App() {
         </ResizablePanel>
         <ResizableHandle className={'hover:w-0.5 hover:bg-neutral-500'} />
         <ResizablePanel defaultSize="85%" minSize={"75"}>
-          {/* Main content */}
-          <Hero />
+          <main className="max-h-99% overflow-y-auto">
+            <Hero />
+          </main>
+
         </ResizablePanel>
       </ResizablePanelGroup>
       

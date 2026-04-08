@@ -1,14 +1,25 @@
 import Slider from '@/components/elements/Slider'
-import { heart_hollow, miniplayer, mute_icon, pause, play, prevsong, volume } from '@/assets/'
+import { heart_hollow, heart_icon, miniplayer, mute_icon, pause, play, prevsong, volume } from '@/assets/export'
 import { Button } from '@/components/ui/button'
+import { SwitchButtonStates } from '%%/utils/export'
 
 // Vairable for changing play and pause state
-const playState = {state: document.getElementById('play'), src: play, alt: "play"}
-const pauseState = {state: document.getElementById('pause'), src: pause, alt: "pause"}
+const play_pause = [
+    {src: play, id: "play"},
+    {src: pause, id: "pause"}
+]
 
-// Vairable for changing play and pause state
-const muteState = {state: document.getElementById('mute'), src: mute_icon, alt: "mute"}
-const volumeState = {state: document.getElementById('volume'), src: volume, alt: "volume"}
+// Vairable for changing mute and unmute state
+const mute_unmute = [
+    {src: mute_icon, id: "mute"},
+    {src: volume, id: "volume"}
+]
+
+// Vairable for changing liked and unliked state
+const unliked_liked = [
+    {src: heart_hollow, id: "unliked"},
+    {src: heart_icon, id: "liked"}
+]
 
 function createButton(src, alt, deg) {
     const classes = `brightness-90 hover:brightness-100 w-5 ${deg} hover:scale-110`
@@ -18,23 +29,6 @@ function createButton(src, alt, deg) {
     return Button
 }
 
-function switchButtonState(state_1, state_2) {
-
-    if (state_1.state) {
-        alert(state_1.state)
-        Object.assign(playState, {
-            "src": state_1.src,
-            "alt": state_1.alt,
-            "id": state_1.alt
-        })
-    } else {
-        Object.assign(pauseState, {
-            "src": state_2.src,
-            "alt": state_2.alt,
-            "id": state_2.alt
-        })
-    }
-}
 
 export default function SeekBar() {
     return (
@@ -46,7 +40,7 @@ export default function SeekBar() {
                     <div id='song' className='text-white text-[15px] hover:underline'>{'Hold on'}</div>
                     <div id='singer' className='text-zinc-400 text-3 hover:underline text-[15px]'>{'Justin beiber'}</div>
                 </div>
-                <img src={heart_hollow} alt="heart" className='h-5 brightness-90 hover:brightness-200 hover:scale-105' />          
+                <img onClick={ () => SwitchButtonStates(unliked_liked[0], unliked_liked[1])} src={heart_hollow} alt="heart" id="unliked" className='h-5 brightness-90 hover:brightness-200 hover:scale-105' />          
             </div>
 
             {/* Middle section */}
@@ -55,8 +49,8 @@ export default function SeekBar() {
 
                     { createButton(prevsong, "previous", 'rotate-0') }
 
-                    <Button onClick={() => {switchButtonState(playState, pauseState)} } className={'flex items-center justify-center rounded-full brightness-90 bg-white p-2 w-8.5 h-8.5 hover:scale-110 hover:bg-white hover:brightness-100 '}>
-                        <img src={play} alt='play' id='play' />   
+                    <Button onClick={() => SwitchButtonStates(play_pause[0], play_pause[1]) } className={'flex items-center justify-center rounded-full brightness-90 bg-white p-2 w-8.5 h-8.5 hover:scale-110 hover:bg-white hover:brightness-100 '}>
+                        <img src={play} alt='play_pause' id='play' />   
                     </Button >
 
                     { createButton(prevsong, "next", 'rotate-180') }
@@ -72,8 +66,8 @@ export default function SeekBar() {
 
             {/* Right section */}
             <div className='m-3 flex gap-5'>
-                <div onClick={() => { switchButtonState(volumeState, muteState)}} className='brightness-90 hover:brightness-100'>
-                    <img src={volume} alt="volume" id='volume' className='w-6 hover:scale-105' />
+                <div onClick={() => SwitchButtonStates(mute_unmute[1], mute_unmute[0])} className='brightness-90 hover:brightness-100'>
+                    <img src={volume} alt="volume_mute" id='volume' className='w-6 hover:scale-105' />
                 </div>
                 {/* < Slider /> */}
                 <img src={miniplayer} alt="miniplayer" className='w-5 brightness-90 hover:brightness-100 hover:scale-105' />
