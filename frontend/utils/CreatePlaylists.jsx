@@ -1,4 +1,6 @@
 export default function CreatePlaylists(playlistNames) {
+    // does a simple job of creating identical playlist card by providing different names
+    
     const playlist = playlistNames.map( (name, index) => {
         return (
         <div key={index} className="flex bg-zinc-800 min-w-85.75 h-21 rounded-[5px] m-4">

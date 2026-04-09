@@ -24,7 +24,7 @@ const unliked_liked = [
 function createButton(src, alt, deg) {
     const classes = `brightness-90 hover:brightness-100 w-5 ${deg} hover:scale-110`
 
-    const Button = <img onClick={0} src={prevsong} alt={alt} className={classes} id={alt} />
+    const Button = <img src={prevsong} alt={alt} className={classes} id={alt} />
 
     return Button
 }
