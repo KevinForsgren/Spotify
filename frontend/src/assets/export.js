@@ -1,3 +1,4 @@
+import arrow from './icons/arrow.svg'
 import close from './icons/close.svg'
 import facebook from './icons/facebook.svg'
 import hamburger_icon from './icons/hamburger.svg'
@@ -22,6 +23,7 @@ import twitter from './icons/twitter.svg'
 import volume from './icons/volume.svg'
 
 export {
+    arrow,
     close,
     facebook,
     hamburger_icon,

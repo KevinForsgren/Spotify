@@ -1,6 +1,4 @@
 
-
-
 export default function Slider() {
   return (
     <div className="flex h-2 items-center w-full">
@@ -11,7 +9,7 @@ export default function Slider() {
   )
 }
 
-const somethign = () => {
+const something = () => {
     const slider = document.getElementById("slider")
 
     const handlInput = (el) => {

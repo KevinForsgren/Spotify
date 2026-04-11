@@ -8,11 +8,10 @@ const songs = [
 
 const playlistNames = ["Something", "Nothing", "Will Do", "Satisfya", "Orgasma"]
 
-
 export default function Hero() {
     return (
-        // main container with absolute position and inside div with overflow-y property for self contained overflow effect
-        <main className="bg-linear-to-b from-zinc-800 to-black py-13 h-full max-w-[75%] absolute text-white" id='main_page'>
+        // main container with absolute position and a inside div with overflow-y property for self contained overflow effect
+        <main className={`bg-linear-to-b from-zinc-800 to-black py-13 h-full absolute text-white`} id='main_page'>
             <div className='h-full overflow-y-auto'>
                 <div className="px-5 my-5">
                     <span className="text-[32px] font-bold mx-4 hover:underline hover:cursor-pointer">My Playlists</span>

@@ -1,3 +1,7 @@
+import { ScrollButton } from "./export"
+
+
+
 export default function CreatePlaylists(playlistNames) {
     // does a simple job of creating identical playlist card by providing different names
     
@@ -11,6 +15,16 @@ export default function CreatePlaylists(playlistNames) {
     })
     
     return (
-        <div className="overflow-x-auto flex hover:cursor-pointer">{ playlist }</div>
+        <div className="relative group flex hover:cursor-pointer items-center">
+            <div className="absolute hidden left-0 group-hover:block">
+                { <ScrollButton object={{element: 'playlists', x: -50, y: 0}} rotation={'180'} /> }
+            </div>
+            <div className="overflow-x-auto flex" id="playlists">
+                { playlist }
+            </div>
+            <div className="absolute hidden right-0 group-hover:block">
+                { <ScrollButton object={{element: 'playlists', x: 50, y: 0}} rotation={'0'} /> }
+            </div>
+        </div>
     )
 }

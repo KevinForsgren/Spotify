@@ -1,4 +1,5 @@
 import { pause } from "@/assets/export"
+import { ScrollButton } from "./export"
 
 export default function CreateCard(songs) {
     // does a simple job of creating identical songs card by providing specific params
@@ -7,7 +8,6 @@ export default function CreateCard(songs) {
         return (
             <div key={index} className="group w-47.5 h-67.5 mx-4 flex flex-col justify-center items-center gap-5 hover:bg-zinc-800 rounded-[5px] hover:cursor-pointer ">
                 <div className="w-39.5 h-39.5 bg-white relative">
-
                     <div className="hidden w-10 h-10 bg-lime-500 rounded-3xl group-hover:flex items-center justify-center absolute bottom-2 right-1 hover:scale-105 hover:brightness-110 group-hover:animate-fade-up group-hover:animate-ease">
                         <img src={pause} alt="pause" className="w-3.5" />
                     </div>
@@ -22,6 +22,16 @@ export default function CreateCard(songs) {
     })
 
     return (
-        <div className="overflow-x-auto flex hover:cursor-pointer">{ section }</div>
+        <div className="relative group flex hover:cursor-pointer items-center">
+            <div className="absolute hidden left-0 group-hover:block z-10">
+                { <ScrollButton object={{element: '', x: -50, y: 0}} rotation={'180'} /> }
+            </div>
+            <div className="overflow-x-auto flex">
+                { section }
+            </div>
+            <div className="absolute hidden right-0 group-hover:block z-10">
+                { <ScrollButton object={{element: '', x: 50, y: 0}} rotation={'0'} /> }
+            </div>
+        </div>
     )
 }
