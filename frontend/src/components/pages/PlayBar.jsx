@@ -34,7 +34,7 @@ export default function SeekBar() {
     return (
         <div className="fixed w-full bottom-0 flex justify-between items-center bg-neutral-900 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10">
             {/* Left section */}
-            <div className="m-3 mt-5 flex items-center h-15 gap-5">
+            <div className="hidden m-3 mt-5 md:flex items-center h-15 gap-5">
                 <img src={"songs\\Angry_(mood)\\cover.jpg"} alt="" className='w-15 h-15'/>
                 <div className=''>
                     <div id='song' className='text-white text-[15px] hover:underline'>{'Hold on'}</div>
@@ -44,7 +44,7 @@ export default function SeekBar() {
             </div>
 
             {/* Middle section */}
-            <div className='flex flex-col gap-2 w-186 p-1 justify-center items-center'>
+            <div className='flex flex-col gap-4 md:gap-2 w-186 p-3 pb-7 md:p-1 justify-center items-center'>
                 <div className='flex gap-3 items-center'>
 
                     { createButton(prevsong, "previous", 'rotate-0') }
@@ -65,7 +65,7 @@ export default function SeekBar() {
             </div>
 
             {/* Right section */}
-            <div className='m-3 flex gap-5'>
+            <div className='hidden m-3 md:flex gap-5'>
                 <div onClick={() => SwitchButtonStates(mute_unmute[1], mute_unmute[0])} className='brightness-90 hover:brightness-100'>
                     <img src={volume} alt="volume_mute" id='volume' className='w-6 hover:scale-105' />
                 </div>

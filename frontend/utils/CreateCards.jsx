@@ -6,9 +6,10 @@ export default function CreateCard(songs) {
 
     const section = songs.map( (song, index) => {
         return (
-            <div key={index} className="group w-47.5 h-67.5 mx-4 flex flex-col justify-center items-center gap-5 hover:bg-zinc-800 rounded-[5px] hover:cursor-pointer ">
+            // elements with custom group/names so that parent hover didn't interfere
+            <div key={index} className="group/child w-47.5 h-67.5 mx-4 flex flex-col justify-center items-center gap-5 hover:bg-zinc-800 rounded-[5px] hover:cursor-pointer "> 
                 <div className="w-39.5 h-39.5 bg-white relative">
-                    <div className="hidden w-10 h-10 bg-lime-500 rounded-3xl group-hover:flex items-center justify-center absolute bottom-2 right-1 hover:scale-105 hover:brightness-110 group-hover:animate-fade-up group-hover:animate-ease">
+                    <div className="hidden w-10 h-10 bg-lime-500 rounded-3xl group-hover/child:flex items-center justify-center absolute bottom-2 right-1 hover:scale-105 hover:brightness-110 group-hover:animate-fade-up group-hover:animate-ease">
                         <img src={pause} alt="pause" className="w-3.5" />
                     </div>
                 </div>
