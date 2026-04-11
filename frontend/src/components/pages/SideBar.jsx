@@ -50,10 +50,6 @@ export default function SideBar() {
                     <span className='text-[14px]'>{'Liked Songs'}</span>
                 </div>
             </div>
-
-
-            
         </aside>
-
     )
 }
