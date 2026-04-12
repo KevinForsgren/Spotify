@@ -19,7 +19,7 @@ function returnPage() {
     return (
       <div className="h-full w-full">
         <ResizablePanelGroup orientation="horizontal" className="w-full h-full">
-          <ResizablePanel defaultSize={"15%"} className={'h-full'}>
+          <ResizablePanel defaultSize={"15%"} minSize={"10%"} className={'h-full'}>
             {/* Sidebar of the ui */}
             <SideBar />
           </ResizablePanel>
@@ -35,8 +35,13 @@ function returnPage() {
   else {
     return (
       <div className="h-full max-w-full">
-          <NavBar />
-          <Hero />
+        <ResizablePanelGroup orientation="horizontal" className="w-full h-full">
+          <ResizablePanel onResize={ setMaxWidth } defaultSize={"100%"} minSize={"100%"} id="panel_2">
+            {/* Main pages */}
+            <NavBar />
+            <Hero />
+          </ResizablePanel>
+        </ResizablePanelGroup>
       </div>
     )
   }
