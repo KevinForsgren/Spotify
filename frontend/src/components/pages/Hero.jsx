@@ -1,4 +1,4 @@
-import { CreateCard, CreatePlaylists } from '%%/utils/export'
+import { CreateCard, CreatePlaylists } from '@/components/elements/export'
 
 const songs = [
     {heading: "Mahive", content: "Mahiadf",},

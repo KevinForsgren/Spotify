@@ -1,5 +1,5 @@
 import { pause } from "@/assets/export"
-import { ScrollButton } from "./export"
+import { ScrollButton } from "%%/utils/export"
 
 export default function CreateCard(songs) {
     // does a simple job of creating identical songs card by providing specific params

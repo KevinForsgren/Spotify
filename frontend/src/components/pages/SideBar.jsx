@@ -1,6 +1,6 @@
 import { spotify_logo } from '@/assets/export'
 import { Separator } from "@/components/ui/separator"
-import { NavElements, NavButtons } from "%%/utils/export"
+import { NavElements, NavButtons } from "@/components/elements/export"
 
 function navContent( login ) {
     // checks for login and if is login then show sidebar elements and buttons
@@ -20,7 +20,7 @@ function navContent( login ) {
         // Login button if not logged in
         return (
             <div className='w-full flex justify-center'>
-                <button className="w-90% py-2 px-5 rounded-2xl m-3 bg-white text-black">
+                <button className="w-90% py-2 px-5 rounded-2xl m-3 bg-white text-black hover:cursor-pointer">
                     Login/Signup
                 </button>
             </div>

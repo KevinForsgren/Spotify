@@ -7,7 +7,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { spotify_logo, hamburger_icon, close } from "@/assets/export"
 import { SideBar } from "./export"
-import { NavElements, NavButtons } from "%%/utils/export"
+import { NavElements, NavButtons } from "@/components/elements/export"
 
 function drawerContent( login ) {
     // checks for login and if is login then show navbar elements and buttons
