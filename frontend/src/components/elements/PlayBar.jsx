@@ -30,7 +30,7 @@ function createButton(src, alt, deg) {
 }
 
 
-export default function SeekBar() {
+export default function PlayBar() {
     return (
         <div className="fixed w-full bottom-0 flex justify-between items-center bg-neutral-900 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/10">
             {/* Left section */}

@@ -1,6 +1,6 @@
 import { ScrollButton } from "@/utils/export.js"
 
-export default function CreatePlaylists(playlistNames) {
+export default function Playlists(playlistNames) {
     // does a simple job of creating identical playlist card by providing different names
     
     const playlist = playlistNames.map( (name, index) => {

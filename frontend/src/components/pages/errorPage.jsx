@@ -1,7 +1,7 @@
 import {spotify_logo} from '@/assets/export'
 import { Button } from '@/components/ui/button'
 
-export default function Page_404() {
+export default function errorPage() {
     return(
     <main className="grid min-h-full place-items-center bg-black px-6 py-24 sm:py-32 lg:px-8">
         <div className="text-center flex flex-col items-center">
@@ -13,7 +13,7 @@ export default function Page_404() {
             Sorry, we couldn’t find the page you’re looking for.
         </p>
         <div className="mt-10 flex flex-col gap-10 items-center justify-center gap-x-6">
-            <Button href="#" className={'bg-green-600 text-black p-8 rounded-4xl hover:scale-110 text-2xl'}>Home</ Button>
+            <Button href="#" className={'bg-green-600 text-black p-8 rounded-4xl hover:scale-110 hover:bg-green-500 text-2xl'}>Home</ Button>
             <a href="#" className="text-sm font-semibold text-white hover:underline">
             Contact support <span aria-hidden="true">→</span>
             </a>

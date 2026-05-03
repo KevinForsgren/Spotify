@@ -1,4 +1,4 @@
-import { CreateCard, CreatePlaylists } from '@/components/elements/export'
+import { Cards, Playlists } from '@/components/elements/export'
 
 const songs = [
     {heading: "Mahive", content: "Mahiadf",},
@@ -15,22 +15,22 @@ export default function Hero() {
             <div className='h-full overflow-y-auto'>
                 <div className="px-5 my-5">
                     <span className="text-[32px] font-bold mx-4 hover:underline hover:cursor-pointer">My Playlists</span>
-                    { CreatePlaylists(playlistNames) }
+                    { Playlists(playlistNames) }
                 </div>
 
                 <div className="px-5 my-5">
                     <span className="text-[32px] font-bold mx-4 hover:underline">Newly Added</span>
-                    { CreateCard(songs) }
+                    { Cards(songs) }
                 </div>
 
                 <div className="px-5 my-5">
                     <span className="text-[32px] font-bold mx-4 hover:underline">Recently Played</span>
-                    { CreateCard(songs) }
+                    { Cards(songs) }
                 </div>
                 
                 <div className="px-5 my-5">
                     <span className="text-[32px] font-bold mx-4 hover:underline">Just The Hits</span>
-                    { CreateCard(songs) }
+                    { Cards(songs) }
                 </div>
             </div>
         </main>

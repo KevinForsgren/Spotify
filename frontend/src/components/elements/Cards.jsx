@@ -1,7 +1,7 @@
 import { pause } from "@/assets/export"
 import { ScrollButton } from "@/utils/export.js"
 
-export default function CreateCard(songs) {
+export default function Cards(songs) {
     // does a simple job of creating identical songs card by providing specific params
 
     const section = songs.map( (song, index) => {
