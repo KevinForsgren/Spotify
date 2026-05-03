@@ -1,6 +1,4 @@
-import { ScrollButton } from "%%/utils/export"
-
-
+import { ScrollButton } from "@/utils/export.js"
 
 export default function CreatePlaylists(playlistNames) {
     // does a simple job of creating identical playlist card by providing different names

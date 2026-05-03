@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Api and Database for spotify app",
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/index.js"

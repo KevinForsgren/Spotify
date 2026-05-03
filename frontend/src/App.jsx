@@ -2,10 +2,10 @@ import { Hero, NavBar, SeekBar, SideBar}  from "@/components/pages/export"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup, } from "@/components/ui/resizable"
 
 function setMaxWidth() {
-  // gets resizable panel width by using it flex value and then set it as main page's maxwidth in percentage. Automaticaly invoke whenever panel resizes using onRsize
+  // gets resizable panel width by using it flex value and then set it as main page's maxwidth in percentage. Automatically invoke whenever panel resizes using onRsize
 
-  const totalwidth = document.getElementById("panel_2")
-  const max_width = totalwidth.style.getPropertyValue("flex").split(" ") || window.screen.width // eg ['85', '1', '0px'] or windowscreen size
+  const mainPanel = document.getElementById("panel_2")
+  const max_width = mainPanel.style.getPropertyValue("flex").split(" ") // return flex width size in percentage like '100% 1 0px'
 
   const main_page = document.getElementById("main_page")
   main_page.style.maxWidth = `${max_width[0]}%`
@@ -13,6 +13,7 @@ function setMaxWidth() {
 
 function returnPage() {
   // return page on the basis of screen size
+
   const width = window.screen.width // stores current screen width in a variable
 
   if (width > 750) {

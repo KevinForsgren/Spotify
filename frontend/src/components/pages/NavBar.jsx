@@ -6,7 +6,6 @@ import {
 } from "@/components/ui/drawer.jsx"
 import { Separator } from "@/components/ui/separator"
 import { spotify_logo, hamburger_icon, close } from "@/assets/export"
-import { SideBar } from "./export"
 import { NavElements, NavButtons } from "@/components/elements/export"
 
 function drawerContent( login ) {

@@ -1,13 +1,27 @@
 import express from "express";
 import dotenv from "dotenv";
-import {connectDB} from "./lib/db.js";
+import connectDB from "./db/index.js";
 
 dotenv.config();
 
 const app = express();
-const port = process.env.PORT;
+const PORT = process.env.PORT;
+const mongoDB = process.env.MONGODB_URI
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-  connectDB();
-});
+
+connectDB(mongoDB)
+.then( () => {
+
+    app.get("/api", (req, res) => {
+      res.send(`Adios Amigos`)
+    }),
+
+    app.listen( PORT, () => {
+      console.log(`Server is running on port http://localhost:${ PORT }`)
+    })
+  }
+)
+.catch( (error) => {
+    console.log(`MongoDB connection failed ${error}`);
+  }
+)

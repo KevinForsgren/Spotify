@@ -1,21 +1,21 @@
 import Slider from '@/components/elements/Slider'
 import { heart_hollow, heart_icon, miniplayer, mute_icon, pause, play, prevsong, volume } from '@/assets/export'
 import { Button } from '@/components/ui/button'
-import { SwitchButtonStates } from '%%/utils/export'
+import { SwitchButtonStates } from '@/utils/export.js'
 
-// Vairable for changing play and pause state
+// Variable for changing play and pause state
 const play_pause = [
     {src: play, id: "play"},
     {src: pause, id: "pause"}
 ]
 
-// Vairable for changing mute and unmute state
+// Variable for changing mute and unmute state
 const mute_unmute = [
     {src: mute_icon, id: "mute"},
     {src: volume, id: "volume"}
 ]
 
-// Vairable for changing liked and unliked state
+// Variable for changing liked and unlike state
 const unliked_liked = [
     {src: heart_hollow, id: "unliked"},
     {src: heart_icon, id: "liked"}
