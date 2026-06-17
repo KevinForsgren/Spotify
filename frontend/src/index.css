@@ -10,8 +10,8 @@
 
 @font-face {
     font-family: 'Circular-Std';
-    src: url('./assets/fonts/CircularStd-Medium.woff') format('woff'),
-    url('./assets/fonts/CircularStd-Medium.woff2') format('woff2');
+    src: url('/fonts/CircularStd-Medium.woff') format('woff'),
+    url('/fonts/CircularStd-Medium.woff2') format('woff2');
     font-style: normal;
     font-weight: normal;
 }

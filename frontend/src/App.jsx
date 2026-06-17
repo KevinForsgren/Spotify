@@ -1,66 +1,76 @@
-import { Hero, NavBar, SeekBar, SideBar}  from "@/components/pages/export"
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup, } from "@/components/ui/resizable"
+import { NavBar, SeekBar, SideBar } from "@/components/Pages";
+import { useState } from "react";
+import { Outlet } from "react-router";
+import {
+    ResizableHandle,
+    ResizablePanel,
+    ResizablePanelGroup,
+} from "@/components/Ui/resizable";
 
-function setMaxWidth() {
-  // gets resizable panel width by using it flex value and then set it as main page's maxwidth in percentage. Automatically invoke whenever panel resizes using onRsize
+function Page() {
+    // return page on the basis of screen size
+    const [mainWidth, setMainWidth] = useState(null);
 
-  const mainPanel = document.getElementById("panel_2")
-  const max_width = mainPanel.style.getPropertyValue("flex").split(" ") // return flex width size in percentage like '100% 1 0px'
+    const width = window.screen.width; // stores current screen width in a variable
 
-  const main_page = document.getElementById("main_page")
-  main_page.style.maxWidth = `${max_width[0]}%`
+    if (width < 750) {
+        return (
+            <div className="h-screen w-full">
+                <ResizablePanelGroup
+                    orientation="horizontal"
+                    className="w-full h-full"
+                >
+                    <ResizablePanel
+                        defaultSize={"15%"}
+                        minSize={"10%"}
+                        className={"h-full"}
+                    >
+                        <SideBar />
+                    </ResizablePanel>
+                    <ResizableHandle
+                        className={"hover:w-0.5 hover:bg-neutral-500"}
+                    />
+                    <ResizablePanel
+                        onResize={(val) => {
+                            setMainWidth(val?.asPercentage);
+                        }}
+                        defaultSize={"85%"}
+                        minSize={"75%"}
+                        id="panel_2"
+                    >
+                        <Outlet context={[mainWidth]} />
+                    </ResizablePanel>
+                </ResizablePanelGroup>
+            </div>
+        );
+    } else {
+        return (
+            <div className="h-screen max-w-full">
+                <ResizablePanelGroup
+                    orientation="horizontal"
+                    className="w-full h-full"
+                >
+                    <ResizablePanel
+                        defaultSize={"100%"}
+                        minSize={"100%"}
+                        id="panel_2"
+                    >
+                        <NavBar />
+                        <Outlet context={[100]} />
+                    </ResizablePanel>
+                </ResizablePanelGroup>
+            </div>
+        );
+    }
 }
-
-function returnPage() {
-  // return page on the basis of screen size
-
-  const width = window.screen.width // stores current screen width in a variable
-
-  if (width > 750) {
-    return (
-      <div className="h-full w-full">
-        <ResizablePanelGroup orientation="horizontal" className="w-full h-full">
-          <ResizablePanel defaultSize={"15%"} minSize={"10%"} className={'h-full'}>
-            {/* Sidebar of the ui */}
-            <SideBar />
-          </ResizablePanel>
-          <ResizableHandle className={'hover:w-0.5 hover:bg-neutral-500'} />
-          <ResizablePanel onResize={ setMaxWidth } defaultSize={"85%"} minSize={"75%"} id="panel_2">
-            {/* Main pages */}
-            <Hero />
-          </ResizablePanel>
-        </ResizablePanelGroup>
-      </div>
-    )
-  }
-  else {
-    return (
-      <div className="h-full max-w-full">
-        <ResizablePanelGroup orientation="horizontal" className="w-full h-full">
-          <ResizablePanel onResize={ setMaxWidth } defaultSize={"100%"} minSize={"100%"} id="panel_2">
-            {/* Main pages */}
-            <NavBar />
-            <Hero />
-          </ResizablePanel>
-        </ResizablePanelGroup>
-      </div>
-    )
-  }
-}
-
 
 function App() {
-  
-  const page = returnPage()
-
-  return (
-    <div className="h-full">
-      { page }
-      
-      {/* SeekBar at the Bottom*/}
-      <SeekBar />
-    </div>
-  )
+    return (
+        <div className="h-screen">
+            <Page />
+            <SeekBar />
+        </div>
+    );
 }
 
-export default App
+export default App;
